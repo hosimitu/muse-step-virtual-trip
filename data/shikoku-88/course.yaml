@@ -6,3 +6,6 @@ checkpoint_label: 札所
 source: "札所間の距離は、遍路道保存協力会『四国八十八ヶ所を歩く』の地図に基づく理想距離の一覧 https://akimeguri.thetempleguy.org/p/to-be-pilgrim-shikoku-leg.html を2026/12/15に確認。1番霊山寺から88番大窪寺までの1117.9kmを直線コースとし、88番大窪寺でゴールとする（結願後に1番へ戻る慣習は含めない）。出典表の35番・58番の累積値の誤記は区間距離の合計で補正し、13〜15番の寺名は標準の札番順（13番大日寺・14番常楽寺・15番国分寺）に揃えた。実際の遍路道の距離は経路により異なる"
 license: CC-BY-4.0
 credit: ""
+coordinate_source: "Wikidataの各札所項目の座標（P625）https://www.wikidata.org/ を2026/12/24に取得。札番は項目説明の札所番号で照合した"
+coordinate_license: CC0-1.0
+coordinate_credit: "札所座標：Wikidata（CC0）"

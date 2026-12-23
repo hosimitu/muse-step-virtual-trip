@@ -6,3 +6,6 @@ checkpoint_label: 駅
 source: "JR西日本 大阪環状線 営業キロ（大阪起点・内回り方向）。駅一覧と累計距離は https://en.wikipedia.org/wiki/Osaka_Loop_Line の Stations を2026/12/14に確認"
 license: CC-BY-4.0
 credit: ""
+coordinate_source: "国土交通省 国土数値情報「鉄道データ」2025年度版（N02-25）駅データ https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html を2026/12/24に取得。大阪環状線名義の駅形状がない共用区間の駅は同一駅の西日本旅客鉄道の駅形状を用いた。駅は線形状で整備されているため、代表点として駅形状の中点（複数形状がある場合はその平均）を加工して用いた"
+coordinate_license: CC-BY-4.0
+coordinate_credit: "駅座標：国土交通省 国土数値情報「鉄道データ」（CC BY 4.0）を加工して作成"

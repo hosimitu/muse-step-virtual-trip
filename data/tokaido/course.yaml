@@ -6,3 +6,6 @@ checkpoint_label: 宿場
 source: "宿場間の里程は『東海道宿村大概帳』（江戸時代末期、国・自治体資料が採用する値）に基づく一覧 https://ja.wikipedia.org/wiki/東海道五十三次 を2026/12/14に確認し、1里=36丁・1丁=60間・1間=1.818mでkm換算した。日本橋から三条大橋まで53宿＋起終点の55地点。宮宿〜桑名宿の七里の渡し（川舟7里）と舞阪宿〜新居宿の海上1里半も里程どおり含む"
 license: CC-BY-4.0
 credit: ""
+coordinate_source: "Wikidataの各宿場項目の座標（P625）https://www.wikidata.org/ を2026/12/24に取得。代表点は宿場項目の座標そのもので、本陣跡の位置とは限らない。蒲原宿・赤坂宿は里程から見て代表点が宿場中心から数kmずれている可能性があることを確認済みで、推測で補正せずWikidataの値をそのまま用いた"
+coordinate_license: CC0-1.0
+coordinate_credit: "宿場座標：Wikidata（CC0）"
