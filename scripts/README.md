@@ -33,7 +33,9 @@ python3 scripts/validate_course.py data/shinkansen data/yamanote
 ```
 
 seq の連番・cumulative_km の単調増加・total_km との一致・出典（source）の
-有無などを確かめる。環状コースは最後に出発点へ戻る同名だけ許す。
+有無などを確かめる。座標（lat/lon）がある場合は座標の出典・ライセンス、
+`route_points.csv` がある場合は経路の出典・ライセンスも確かめる。
+環状コースは最後に出発点へ戻る同名だけ許す。
 
 ## 確認済みの動作（2026/12/13、サンプルコース100kmで実施）
 
