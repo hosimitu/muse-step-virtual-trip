@@ -1,9 +1,41 @@
 {
   "schemaVersion": 1,
   "kind": "step-linked-virtual-trip-dashboard",
-  "character": { "name": "サンプル相棒" },
+  "character": {
+    "name": "サンプル相棒"
+  },
   "dashboardStyle": "developed",
   "activeCourseId": "sample-course",
+  "conversion": {
+    "strideM": 0.7,
+    "multiplier": 5,
+    "usualStepsPerDay": 8000,
+    "reportTime": "20:30",
+    "startDate": "",
+    "multiplierTrialOptions": [
+      {
+        "multiplier": 1,
+        "dailyVirtualKmAtUsualSteps": 5.6
+      },
+      {
+        "multiplier": 2,
+        "dailyVirtualKmAtUsualSteps": 11.2
+      },
+      {
+        "multiplier": 3,
+        "dailyVirtualKmAtUsualSteps": 16.8
+      },
+      {
+        "multiplier": 5,
+        "dailyVirtualKmAtUsualSteps": 28.0
+      },
+      {
+        "multiplier": 10,
+        "dailyVirtualKmAtUsualSteps": 56.0
+      }
+    ]
+  },
+  "warnings": [],
   "courses": [
     {
       "id": "sample-course",
@@ -29,9 +61,33 @@
       "routePoints": [],
       "position": null,
       "checkpoints": [
-        { "seq": 1, "name": "出発点", "reading": "", "cumulativeKm": 0.0, "lat": null, "lon": null, "status": "reached" },
-        { "seq": 2, "name": "中間地点", "reading": "", "cumulativeKm": 50.0, "lat": null, "lon": null, "status": "next" },
-        { "seq": 3, "name": "ゴール", "reading": "", "cumulativeKm": 100.0, "lat": null, "lon": null, "status": "upcoming" }
+        {
+          "seq": 1,
+          "name": "出発点",
+          "reading": "",
+          "cumulativeKm": 0.0,
+          "lat": null,
+          "lon": null,
+          "status": "reached"
+        },
+        {
+          "seq": 2,
+          "name": "中間地点",
+          "reading": "",
+          "cumulativeKm": 50.0,
+          "lat": null,
+          "lon": null,
+          "status": "next"
+        },
+        {
+          "seq": 3,
+          "name": "ゴール",
+          "reading": "",
+          "cumulativeKm": 100.0,
+          "lat": null,
+          "lon": null,
+          "status": "upcoming"
+        }
       ],
       "history": [
         {
@@ -45,14 +101,30 @@
           "journal": "架空の旅行記です。",
           "images": [],
           "spots": [],
-          "note": ""
+          "note": "",
+          "missingImages": []
         }
       ],
       "estimate": {
         "recent7AverageVirtualKm": 28.0,
+        "recent7RecordDays": 1,
         "recent28AverageVirtualKm": 28.0,
-        "estimatedDaysAtRecent7Average": 3
-      }
+        "recent28RecordDays": 1,
+        "estimatedDaysAtRecent7Average": null
+      },
+      "coordinateSource": "",
+      "coordinateLicense": "",
+      "coordinateCredit": "",
+      "routeSource": "",
+      "routeLicense": "",
+      "routeCredit": "",
+      "startCheckpoint": "出発点",
+      "startKm": 0.0,
+      "goalCheckpoint": "ゴール",
+      "traveledKm": 28.0,
+      "journeyTotalKm": 100.0,
+      "journeyProgressPercent": 28.0,
+      "warnings": []
     }
   ]
 }

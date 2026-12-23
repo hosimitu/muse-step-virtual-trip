@@ -53,7 +53,7 @@ def check_schema(data: dict, label: str) -> None:
         raise fail(f"{label} の schema_version が 1 ではありません: {data.get('schema_version')!r}")
 
 
-def validate_settings(settings: dict, course_id: str) -> tuple[float, float]:
+def validate_settings(settings: dict, course_id: str) -> tuple[float, float, dict]:
     character = settings.get("character") or {}
     device = settings.get("device") or {}
     report = settings.get("report") or {}
@@ -85,7 +85,7 @@ def validate_settings(settings: dict, course_id: str) -> tuple[float, float]:
         raise fail(f"settings.yaml にコース {course_id} がありません")
     if entry.get("status") != "active":
         raise fail(f"コース {course_id} は有効（active）ではありません: {entry.get('status')!r}")
-    return float(stride), float(multiplier)
+    return float(stride), float(multiplier), entry
 
 
 def load_course(course_dir: Path, course_id: str) -> tuple[dict, list[dict]]:
@@ -145,19 +145,26 @@ def main() -> int:
     progress = load_yaml(progress_path)
     check_schema(settings, "settings.yaml")
     check_schema(progress, "progress.yaml")
-    stride_m, multiplier = validate_settings(settings, args.course_id)
+    stride_m, multiplier, course_entry = validate_settings(settings, args.course_id)
     meta, checkpoints = load_course(Path(args.course_dir), args.course_id)
     total_km = float(meta["total_km"])
+
+    start_name = str(course_entry.get("start_checkpoint") or "").strip()
+    start_checkpoint = next((c for c in checkpoints if c["name"] == start_name), checkpoints[0]) if start_name else checkpoints[0]
+    if start_name and start_checkpoint["name"] != start_name:
+        raise fail(f"start_checkpoint が見つかりません: {start_name}")
+    start_km = start_checkpoint["cumulative_km"]
+    next_after_start = next((c for c in checkpoints if c["cumulative_km"] > start_km), None)
 
     courses = progress.setdefault("courses", {})
     state = courses.setdefault(
         args.course_id,
         {
             "day": 0,
-            "cumulative_km": 0.0,
-            "current_checkpoint": "",
-            "next_checkpoint": "",
-            "km_to_next_checkpoint": None,
+            "cumulative_km": start_km,
+            "current_checkpoint": start_checkpoint["name"],
+            "next_checkpoint": next_after_start["name"] if next_after_start else "",
+            "km_to_next_checkpoint": round(next_after_start["cumulative_km"] - start_km, 2) if next_after_start else None,
             "last_window_end": "",
             "previous_provisional_steps": None,
             "finished": False,
