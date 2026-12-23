@@ -1,0 +1,43 @@
+# 設定の雛形（下書き）
+# セットアップ時に利用者の作業場所へ settings.yaml として作る。
+# リポジトリ側は雛形のみを置き、実物は更新で上書きしない。
+# 「必ず聞く」項目には初期値を置かない。空欄のままでは開始しない。
+
+schema_version: 1   # 形式の版。更新時の移行に使う
+
+character:            # 必ず聞く
+  name: ""            # キャラ名（ほしくんはサンプル。利用者自身のキャラを適用する）
+  appearance: ""      # 見た目の説明文、または参照画像の場所
+  # reference_image: "character/reference.png"
+
+device:               # 必ず聞く
+  os: ""              # iphone | android
+  step_source: ""     # 歩数の記録元（複数ある場合は正にするものを1つ選ぶ）
+  # iphone: Apple Health / android: Health Connect から必ず同期する（手入力なし）
+
+report:               # 必ず聞く（初期値なし。候補から必ず選ぶ）
+  time: ""            # "07:30" | "12:30" | "20:30" | 自由指定 "HH:MM"
+  # 集計窓は前日の報告時刻から当日の報告時刻までの24時間
+
+walking:
+  usual_steps_per_day: null  # 必ず聞く（倍率の目安提示に使う）
+  stride_m: 0.7              # 標準値。変更可
+  multiplier: 5              # 標準値。変更可
+  # 歩幅・倍率の途中変更は翌日から適用し、過去の累積は再計算しない
+
+courses:              # 提示・取り込むコース数は各利用者のMuseに任せる
+  - id: shinkansen    # 標準コース（新函館北斗→鹿児島中央）
+    status: active    # active（有効）| paused（休止）。削除はこの項目ごと消す
+    start_checkpoint: ""  # 空欄なら出発点から
+  # 他コース: tokaido / yamanote / osaka-loop / shikoku-88
+  # 同時に有効化できるコース数に上限は設けない
+
+image:
+  format: manga       # 標準値。manga | single | none
+  verification: checklist  # checklist（Muse全部版・標準）| ocr（任意）
+
+dashboard:
+  enabled: true       # 標準は作る（まずは簡易版）
+  style: simple       # simple（v1.0）| developed（後日追加。進捗はそのまま表示だけ差し替える）
+
+start_date: ""        # 空欄なら翌日の報告からDay1

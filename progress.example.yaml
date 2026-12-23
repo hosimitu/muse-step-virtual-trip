@@ -1,0 +1,29 @@
+# 進捗記録の雛形（下書き）
+# 毎日書き換わるもの。settings.yaml（めったに変わらない）とは分ける。
+# 報告文はこのファイルを正本として作る。再実行しても二重に進まないよう、
+# 処理済みの集計窓を必ず記録する。
+
+schema_version: 1   # 形式の版。発展版ダッシュボード等の後日追加でも移行できるようにする
+
+courses:
+  shinkansen:
+    day: 0
+    cumulative_km: 0.0
+    current_checkpoint: ""        # 直近で到達したチェックポイント名
+    next_checkpoint: ""           # 次のチェックポイント名
+    km_to_next_checkpoint: null   # 次のチェックポイントまでの距離
+    last_window_end: ""           # 処理済みの集計窓の終端（ISO 8601）
+    previous_provisional_steps: null  # 前回の速報歩数（窓方式の計算に使う）
+    finished: false
+    finished_date: ""             # ゴールした日（YYYY-MM-DD）
+    # 環状コース（yamanote / osaka-loop）は一周で finished: true
+    history: []                   # 日次履歴（追記のみ。発展版ダッシュボードのグラフ・振り返りの元になる）
+    # - date: "2026-12-27"        # 報告日
+    #   day: 1
+    #   steps: 8000               # 今回の歩数（集計窓分）
+    #   real_km: 5.6              # 実距離
+    #   virtual_km: 28.0          # 移動距離（倍率適用後）
+    #   cumulative_km: 28.0
+    #   checkpoint: ""            # その日に到達・通過したチェックポイント（あれば）
+    #   image: ""                 # その日の画像ファイルの場所（あれば）
+    #   note: ""                  # 訂正など（旧値・新値はここに残す）

@@ -1,0 +1,34 @@
+name: 不具合報告
+description: 動かない・数字がおかしいなどの報告
+title: "[不具合] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        個人情報（住所・正確な位置・歩数の生データなど）は書かないでください。
+        iPhone版は作者が実機で検証できていないため、同期まわりの報告は特に助かります。
+  - type: dropdown
+    id: os
+    attributes:
+      label: スマホの種類
+      options:
+        - iPhone（Apple Health）
+        - Android（Health Connect）
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 何が起きましたか
+      description: セットアップ・同期・報告・画像・ダッシュボードのどれで、どうなったかを書いてください。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 本来どうなるはずでしたか
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順（分かれば）

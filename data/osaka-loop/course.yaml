@@ -1,0 +1,8 @@
+id: osaka-loop
+name: 大阪環状線コース
+type: loop
+total_km: 21.7
+checkpoint_label: 駅
+source: "JR西日本 大阪環状線 営業キロ（大阪起点・内回り方向）。駅一覧と累計距離は https://en.wikipedia.org/wiki/Osaka_Loop_Line の Stations を2026/12/14に確認"
+license: CC-BY-4.0
+credit: ""

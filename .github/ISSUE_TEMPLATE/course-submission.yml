@@ -1,0 +1,63 @@
+name: コース投稿
+description: 利用者が作った新しいコースを投稿する
+title: "[コース] "
+labels: ["course"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        投稿コースは CC BY 4.0 での公開が条件です。距離の出典が必須です。
+        住所が特定できる個人の散歩コースは投稿しないでください。
+        取り込みは、検証スクリプト（scripts/validate_course.py）を通ったものだけです。
+  - type: input
+    id: course-name
+    attributes:
+      label: コース名
+      placeholder: 例）○○線一周コース
+    validations:
+      required: true
+  - type: dropdown
+    id: course-type
+    attributes:
+      label: 直線か環状か
+      options:
+        - linear（直線）
+        - loop（環状。一周でゴール）
+    validations:
+      required: true
+  - type: input
+    id: total-km
+    attributes:
+      label: 総距離（km）
+      placeholder: 例）123.4
+    validations:
+      required: true
+  - type: textarea
+    id: checkpoints
+    attributes:
+      label: チェックポイント一覧
+      description: 1行に1地点、「名称,累積km」の形で出発点（0.0）から順に書いてください。
+      placeholder: |
+        出発点の名称,0.0
+        次のチェックポイント,12.3
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 距離の出典
+      description: 距離データの出典（URL・書名など）と確認日を書いてください。出典が空の投稿は取り込めません。
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: 投稿者クレジット（任意）
+      description: 取り込み時に course.yaml の credit に残します。空欄でもかまいません。
+  - type: checkboxes
+    id: license
+    attributes:
+      label: ライセンスへの同意
+      options:
+        - label: このコースデータを CC BY 4.0 で公開することに同意します
+          required: true
