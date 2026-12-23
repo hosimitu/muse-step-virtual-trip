@@ -17,7 +17,7 @@ description: 歩数連動の仮想旅行を運用するスキル。スマホの�
 
 コースデータは `data/<course-id>/`（メタ情報YAML＋チェックポイントCSV）。追加形式は `data/COURSE_FORMAT.md`、検証は `scripts/validate_course.py`。
 
-参照文書：計算は `skill/references/calculation.md`、同期は `skill/references/sync-iphone.md`／`skill/references/sync-android.md`、漫画と文字検証は `skill/references/manga.md`、報告文の形式は `sample/report-example.md`、更新と発展版ダッシュボードへの移行は `docs/upgrade.md`。
+参照文書：計算は `skill/references/calculation.md`、同期は `skill/references/sync-iphone.md`／`skill/references/sync-android.md`、漫画と文字検証は `skill/references/manga.md`、報告文の形式は `sample/report-example.md`、更新と発展版ダッシュボードへの移行は `docs/upgrade.md`、発展版の仕様は `docs/advanced-dashboard.md`。
 
 ## Workflow
 
@@ -32,7 +32,7 @@ description: 歩数連動の仮想旅行を運用するスキル。スマホの�
 3. 進む距離＝歩数×歩幅×倍率。累積・現在地・次のチェックポイントまでの距離を進捗ファイルに記録し、日次履歴に追記する。
 4. 旅行記を書く。到達・通過したチェックポイントがあれば、その土地のスポットを紹介する。写真はライセンス明示素材（Wikimedia Commons など）を出典とライセンス付きで使う。
 5. 画像形式（漫画／1枚絵／画像なし）に応じて画像を作る。漫画の文字検証は標準がチェックリスト版（Muse全部版）、OCR版は任意（`docs/ocr-setup.md`）。
-6. ダッシュボードが有効なら簡易版を更新する。報告文を先に出し、ダッシュボード更新の失敗で報告を止めない。
+6. ダッシュボードが有効なら、設定された表示（簡易版／発展版）を更新する。発展版では `scripts/export_dashboard_data.py` で表示用 JSON を作り直し、同じ日付・同じコースの記録を置き換える。報告文を先に出し、ダッシュボード更新の失敗で報告を止めない。
 
 ### コース管理
 
@@ -45,7 +45,7 @@ description: 歩数連動の仮想旅行を運用するスキル。スマホの�
 
 - 歩幅・倍率の変更は翌日から適用し、過去の累積は再計算しない。
 - 報告時刻・画像形式・ダッシュボードの有無は `settings.yaml` を更新して反映する。
-- ダッシュボードの発展版が後日追加された場合は、進捗はそのまま表示だけ差し替える（`dashboard.style` の切り替え。移行は `schema_version` で判定する）。
+- ダッシュボードを発展版にする場合は、`docs/advanced-dashboard.md` に従い、進捗はそのまま表示だけ差し替える（`dashboard.style` の切り替え。数字の一致を確認してから切り替え、勝手に切り替えない）。
 
 ## Operating Rules
 

@@ -19,7 +19,7 @@ credit: ""              # 投稿者クレジット（任意）
 ## チェックポイント一覧（checkpoints.csv）
 
 必須列は `seq`（連番）・`name`（名称）・`cumulative_km`（出発点からの累積km）。
-`reading`（読み仮名）・`lat`・`lon` は任意。
+`reading`（読み仮名）・`lat`・`lon` は任意。発展版ダッシュボードで地図表示する場合は `lat`・`lon` を入れると現在位置を補間できる。経路の形を細かく表したい場合は、任意で `route_points.csv`（`seq,cumulative_km,lat,lon`）も置ける。座標は出典とライセンスを確認できるものだけを使い、推測で作らない。
 
 ```csv
 seq,name,cumulative_km

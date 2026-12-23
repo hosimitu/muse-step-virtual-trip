@@ -25,5 +25,8 @@ courses:
     #   virtual_km: 28.0          # 移動距離（倍率適用後）
     #   cumulative_km: 28.0
     #   checkpoint: ""            # その日に到達・通過したチェックポイント（あれば）
+    #   journal: ""               # 旅行記文（発展版ダッシュボードで表示）
     #   image: ""                 # その日の画像ファイルの場所（あれば）
+    #   images: []                # 複数ページ画像の場所（あれば）
+    #   spots: []                 # スポット最大3件（category/name/area/description/image_url/info_url/source/license）
     #   note: ""                  # 訂正など（旧値・新値はここに残す）

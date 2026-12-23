@@ -37,7 +37,7 @@ image:
   verification: checklist  # checklist（Muse全部版・標準）| ocr（任意）
 
 dashboard:
-  enabled: true       # 標準は作る（まずは簡易版）
-  style: simple       # simple（v1.0）| developed（後日追加。進捗はそのまま表示だけ差し替える）
+  enabled: true       # 標準は作る
+  style: simple       # simple（簡易版）| developed（発展版。仕様は docs/advanced-dashboard.md）
 
 start_date: ""        # 空欄なら翌日の報告からDay1
