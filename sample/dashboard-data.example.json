@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "step-linked-virtual-trip-dashboard",
+  "character": { "name": "サンプル相棒" },
+  "dashboardStyle": "developed",
+  "activeCourseId": "sample-course",
+  "courses": [
+    {
+      "id": "sample-course",
+      "name": "サンプルコース",
+      "type": "linear",
+      "status": "active",
+      "checkpointLabel": "地点",
+      "source": "架空のサンプルデータ",
+      "license": "CC-BY-4.0",
+      "credit": "",
+      "day": 1,
+      "cumulativeKm": 28.0,
+      "totalKm": 100.0,
+      "remainingKm": 72.0,
+      "progressPercent": 28.0,
+      "currentCheckpoint": "出発点",
+      "nextCheckpoint": "中間地点",
+      "kmToNextCheckpoint": 22.0,
+      "finished": false,
+      "finishedDate": "",
+      "recordDays": 1,
+      "totalSteps": 8000,
+      "routePoints": [],
+      "position": null,
+      "checkpoints": [
+        { "seq": 1, "name": "出発点", "reading": "", "cumulativeKm": 0.0, "lat": null, "lon": null, "status": "reached" },
+        { "seq": 2, "name": "中間地点", "reading": "", "cumulativeKm": 50.0, "lat": null, "lon": null, "status": "next" },
+        { "seq": 3, "name": "ゴール", "reading": "", "cumulativeKm": 100.0, "lat": null, "lon": null, "status": "upcoming" }
+      ],
+      "history": [
+        {
+          "date": "2026-12-27",
+          "day": 1,
+          "steps": 8000,
+          "realKm": 5.6,
+          "virtualKm": 28.0,
+          "cumulativeKm": 28.0,
+          "checkpoint": "",
+          "journal": "架空の旅行記です。",
+          "images": [],
+          "spots": [],
+          "note": ""
+        }
+      ],
+      "estimate": {
+        "recent7AverageVirtualKm": 28.0,
+        "recent28AverageVirtualKm": 28.0,
+        "estimatedDaysAtRecent7Average": 3
+      }
+    }
+  ]
+}
