@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""歩数を仮想旅行の進捗に反映する（下書き）。
+"""歩数を仮想旅行の進捗に反映する。
 
 - settings.yaml / progress.yaml（schema_version: 1）と
   data/<course-id>/course.yaml + checkpoints.csv を読む。

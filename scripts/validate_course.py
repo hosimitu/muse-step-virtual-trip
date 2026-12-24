@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""コースデータ（course.yaml + checkpoints.csv）を検証する（下書き）。
+"""コースデータ（course.yaml + checkpoints.csv）を検証する。
 
 使い方: python3 scripts/validate_course.py data/<course-id> [data/<course-id> ...]
 問題があれば1行ずつ表示して終了コード1、なければ OK と表示して0。

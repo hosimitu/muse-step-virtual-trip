@@ -1,4 +1,4 @@
-# 歩数の同期（Android / Health Connect）（下書き・公開前）
+# 歩数の同期（Android / Health Connect）
 
 利用者の Muse が読むための参照文書。歩数は必ず同期し、手入力版は作らない。
 
